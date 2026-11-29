@@ -1,14 +1,14 @@
 {
-  "id": "2026-11-25-i-ll-be-there-for-you-bon-jovi",
-  "date": "2026-11-25",
-  "day_name": "mercoledì",
+  "id": "2026-11-29-i-nostri-anni-tommaso-paradiso",
+  "date": "2026-11-29",
+  "day_name": "domenica",
   "status": "published",
-  "song_title": "I'll Be There For You",
-  "artist": "Bon Jovi",
+  "song_title": "I Nostri Anni",
+  "artist": "Tommaso Paradiso",
   "dedication_title": "La dedica del giorno",
-  "dedication_text": "I Bon Jovi sono un gruppo esploso tra la metà anni 80 inizio anni 90. Questa canzone parla di me e di te🌞♥️",
+  "dedication_text": "Buona domenica pilli non vedo l'ora di abbracciarti torno un po a letto",
   "audio": {
-    "url": "https://open.spotify.com/track/67YIAxlMlfSNmbnt83zGKh",
+    "url": "https://open.spotify.com/track/6MERAQtSWXt3EFnI6UjXGy",
     "type": "spotify",
     "source_type": "spotify",
     "original_filename": "",
@@ -18,23 +18,23 @@
     "url": "https://docs.google.com/forms/d/17VuesL0BOupyw5M5MNCLs1gq_uqZioVKVkGC8oFfn38/viewform"
   },
   "image": {
-    "path": "/images/dedications/2026-11-25-i-ll-be-there-for-you-bon-jovi.webp",
-    "alt": "Dedica musicale I'll Be There For You di Bon Jovi",
+    "path": "/images/dedications/2026-11-29-i-nostri-anni-tommaso-paradiso.webp",
+    "alt": "Dedica musicale I Nostri Anni di Tommaso Paradiso",
     "mode": "raw",
-    "source": "public/images/upload/2026-11-25-i-ll-be-there-for-you-bon-jovi.webp"
+    "source": "public/images/upload/2026-11-29-i-nostri-anni-tommaso-paradiso.webp"
   },
-  "short_phrase": "I will be there for you♥️",
+  "short_phrase": "I biscotti inzuppati nel latte",
   "tags": [
     "musica",
     "emozioni",
     "dedica"
   ],
   "seo": {
-    "title": "I'll Be There For You - Bon Jovi | DDGPilliSite",
-    "description": "Dedica musicale del giorno con \"I'll Be There For You\" di Bon Jovi."
+    "title": "I Nostri Anni - Tommaso Paradiso | DDGPilliSite",
+    "description": "Dedica musicale del giorno con \"I Nostri Anni\" di Tommaso Paradiso."
   },
-  "created_at": "2026-11-25T12:28:51.601850+01:00",
-  "updated_at": "2026-11-25T12:28:52.125845+01:00",
+  "created_at": "2026-11-29T07:35:56.150129+01:00",
+  "updated_at": "2026-11-29T07:35:56.680428+01:00",
   "voteAverage": null,
   "thoughtsText": "",
   "reactions": {
@@ -46,5 +46,5 @@
   "votes": [],
   "thoughts": [],
   "reactionEntries": [],
-  "date_it": "25 novembre 2026"
+  "date_it": "29 novembre 2026"
 }
