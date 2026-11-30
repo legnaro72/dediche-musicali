@@ -1,6 +1,7 @@
 import io
+import datetime
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 from test_streamlit_audio_regression import install_streamlit_stub
 
@@ -21,6 +22,30 @@ from scripts import aggiungi_dedica_streamlit as streamlit_app
 
 
 class StreamlitImageRegressionTest(unittest.TestCase):
+    def test_classic_widget_does_not_replace_a_newer_mobile_photo_on_rerun(self):
+        mobile = UploadedImageSnapshot("new.jpg", "image/jpeg", b"new")
+        classic = UploadedImageSnapshot("old.jpg", "image/jpeg", b"old")
+        ui = MagicMock()
+        ui.session_state = {"new_uploaded_image_snapshot": mobile}
+        ui.date_input.return_value = datetime.date(2026, 12, 1)
+        ui.radio.return_value = "external_url"
+        ui.selectbox.return_value = "raw"
+        ui.file_uploader.return_value = classic
+
+        class ReachedPreview(Exception):
+            pass
+
+        def stop_after_upload(label, **kwargs):
+            if label == "image_source":
+                raise ReachedPreview()
+
+        ui.text_input.side_effect = stop_after_upload
+        with patch.object(streamlit_app, "st", ui), patch.object(
+            streamlit_app, "render_mobile_photo", return_value=mobile
+        ), self.assertRaises(ReachedPreview):
+            streamlit_app.render_dedication_form("new")
+        self.assertIs(ui.session_state["new_uploaded_image_snapshot"], mobile)
+
     def test_mobile_payload_rejects_partial_or_wrong_dedication_upload(self):
         for payload in (
             {"scope": "hist:other", "request_id": "12345678", "data": "YWJj", "size": 3},

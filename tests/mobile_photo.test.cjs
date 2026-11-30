@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const source = fs.readFileSync('scripts/mobile_photo/upload.js', 'utf8');
 const markup = fs.readFileSync('scripts/mobile_photo/index.html', 'utf8');
 
-function harness(saved = new Map()) {
+function harness(saved = new Map(), options = {}) {
   const events = {}, messages = [], timers = [];
   const elements = Object.fromEntries(['photo','send','clear','status','details','progress','preview','pickerLabel'].map(id => [id, {
     disabled:false, files:[], value:0, textContent:'', style:{},
@@ -22,6 +22,7 @@ function harness(saved = new Map()) {
     setTimeout:fn => {timers.push(fn); return timers.length;}, clearTimeout:() => {},
     indexedDB:{open() {
       const request = {};
+      if (options.stalledStorage) return request;
       queueMicrotask(() => {
         request.result = {close(){}, transaction() {
           const tx = {objectStore:() => ({
@@ -34,7 +35,10 @@ function harness(saved = new Map()) {
         request.onsuccess();
       }); return request;
     }},
-    FileReader:class {readAsDataURL(file) {this.result = 'data:image/jpeg;base64,' + file.data; this.onload();}}
+    FileReader:class {readAsDataURL(file) {
+      this.result = 'data:image/jpeg;base64,' + file.data;
+      if (options.readers) options.readers.push(this); else this.onload();
+    }}
   };
   vm.runInNewContext(source, context);
   return {elements, messages, timers, saved,
@@ -90,5 +94,37 @@ test('the upload action is rendered before the potentially tall preview', () => 
 
 test('the mobile picker keeps HEIC visible on Android galleries', () => {
   assert.match(markup, /accept="image\/\*,\.heic,\.heif"/);
-  assert.match(markup, /upload\.js\?v=3/);
+  assert.match(markup, /upload\.js\?v=4/);
+});
+
+test('stalled local storage cannot leave photo selection disabled', async () => {
+  const h = harness(new Map(), {stalledStorage:true});
+  const restoring = h.render({});
+  h.timers.at(-1)();
+  await restoring;
+  h.elements.photo.files = [{name:'phone.jpg',size:3,type:'image/jpeg',data:'YWJj'}];
+  const selecting = h.elements.photo.change();
+  h.timers.at(-1)();
+  await selecting;
+  assert.equal(h.elements.photo.disabled, false);
+  assert.equal(h.elements.send.disabled, false);
+  assert.match(h.elements.status.textContent, /memoria locale non/);
+  await h.elements.send.click();
+  assert.equal(h.messages.at(-1).value.data, 'YWJj');
+});
+
+test('changing dedication during file reading cannot submit a stale photo', async () => {
+  const readers = [];
+  const h = harness(new Map(), {readers});
+  await h.render({});
+  h.elements.photo.files = [{name:'phone.jpg',size:3,type:'image/jpeg',data:'YWJj'}];
+  await h.elements.photo.change();
+  const sending = h.elements.send.click();
+  await h.render({scope:'hist:another-dedication'});
+  h.elements.photo.files = [{name:'other.jpg',size:3,type:'image/jpeg',data:'ZGVm'}];
+  await h.elements.photo.change();
+  readers[0].onload();
+  await sending;
+  assert.equal(h.messages.filter(m => m.type === 'streamlit:setComponentValue').length, 0);
+  assert.equal(h.elements.photo.disabled, false);
 });

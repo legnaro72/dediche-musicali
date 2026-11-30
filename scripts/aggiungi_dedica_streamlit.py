@@ -1007,7 +1007,7 @@ def decode_mobile_photo(payload: dict, scope: str):
 
 def render_mobile_photo(prefix: str, disabled: bool):
     component = components.declare_component(
-        "mobile_photo_v2", path=str(Path(__file__).parent / "mobile_photo")
+        "mobile_photo_v3", path=str(Path(__file__).parent / "mobile_photo")
     )
     scope = prefix if prefix == "new" else f"{prefix}:{st.session_state.get('historical_loaded_key', '')}"
     ack_key = f"{scope}_mobile_photo_ack"
@@ -1621,7 +1621,7 @@ def render_dedication_form(prefix: str, existing_image_source: str = ""):
         if st.session_state.get(f"{prefix}_image_mode", "raw") in VALID_IMAGE_MODES else 0,
         key=f"{prefix}_image_mode",
     )
-    st.caption("Caricamento mobile v2 · Scegli la foto, premi Fatto nella galleria, "
+    st.caption("Caricamento mobile v3 · Scegli la foto, premi Fatto nella galleria, "
                "attendi che risulti pronta e premi Carica la foto. Limite: 10 MB. "
                "La selezione resta sul dispositivo finché la sostituisci o la scarti.")
     uploaded_snapshot = render_mobile_photo(prefix, image_mode not in ("raw", "upload"))
@@ -1634,8 +1634,8 @@ def render_dedication_form(prefix: str, existing_image_source: str = ""):
             on_change=stage_uploaded_image,
             args=(prefix,),
         )
-        if uploaded_file is not None:
-            uploaded_snapshot = remember_uploaded_image(prefix, uploaded_file)
+        # The on_change callback stages new classic selections. Re-reading the
+        # widget here would overwrite a newer mobile photo on every rerun.
     st.text_input("image_source", key=f"{prefix}_image_source")
     if existing_image_source and not uploaded_snapshot:
         st.caption(f"Immagine attuale: {existing_image_source}")

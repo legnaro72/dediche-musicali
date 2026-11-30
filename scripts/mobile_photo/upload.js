@@ -40,16 +40,31 @@ function controls() {
 }
 function storage(mode, action) {
   return new Promise((resolve, reject) => {
+    let settled = false, db;
+    const finish = (error, value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(deadline);
+      if (db) db.close();
+      if (error) reject(error); else resolve(value);
+    };
+    // Some mobile browsers leave IndexedDB open/transactions pending forever.
+    // Local persistence is optional: keep selection and upload usable in memory.
+    const deadline = setTimeout(() => finish(new Error('Memoria locale non disponibile')), 3000);
     const request = indexedDB.open('ddgpilli-pending-photo', 1);
     request.onupgradeneeded = () => request.result.createObjectStore('photos');
-    request.onerror = () => reject(request.error);
+    request.onerror = () => finish(request.error || new Error('Memoria locale non disponibile'));
+    request.onblocked = () => finish(new Error('Memoria locale occupata'));
     request.onsuccess = () => {
-      const db = request.result;
-      const tx = db.transaction('photos', mode);
-      const op = action(tx.objectStore('photos'));
-      tx.oncomplete = () => { db.close(); resolve(op.result); };
-      tx.onerror = () => { db.close(); reject(tx.error); };
-      tx.onabort = () => { db.close(); reject(tx.error); };
+      db = request.result;
+      if (settled) { db.close(); return; }
+      try {
+        const tx = db.transaction('photos', mode);
+        const op = action(tx.objectStore('photos'));
+        tx.oncomplete = () => finish(null, op.result);
+        tx.onerror = () => finish(tx.error || new Error('Errore memoria locale'));
+        tx.onabort = () => finish(tx.error || new Error('Memoria locale annullata'));
+      } catch (error) { finish(error); }
     };
   });
 }
@@ -102,13 +117,15 @@ picker.addEventListener('change', async () => {
 
 send.addEventListener('click', async () => {
   if (!pending || busy || acknowledged) return;
+  const current = generation, photo = pending;
   busy = true; controls(); message('Foto 1 di 1 · preparazione…', 40);
   try {
-    const data = await readBase64(pending.blob);
+    const data = await readBase64(photo.blob);
+    if (current !== generation) return;
     message('Foto 1 di 1 · invio al server…', 70);
     post('streamlit:setComponentValue', {dataType:'json', value:{
-      request_id:pending.request_id, attempt_id:newId(), name:pending.name,
-      type:pending.type, size:pending.size, data, scope:pending.scope
+      request_id:photo.request_id, attempt_id:newId(), name:photo.name,
+      type:photo.type, size:photo.size, data, scope:photo.scope
     }});
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -117,6 +134,7 @@ send.addEventListener('click', async () => {
       send.textContent = 'Riprova caricamento';
     }, 20000);
   } catch (_) {
+    if (current !== generation) return;
     busy = false; controls(); message('Lettura non riuscita. La foto resta disponibile per un nuovo tentativo.', 25);
     send.textContent = 'Riprova caricamento';
   }
