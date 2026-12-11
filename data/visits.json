@@ -11274,6 +11274,17 @@
       "source": "site",
       "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
       "createdAt": "2026-12-11T08:30:30.259Z"
+    },
+    {
+      "visitId": "e0c5c1bc-aa97-422b-a756-ae7c71a6a8c8",
+      "userKey": "massimiliano-ferrando",
+      "userName": "Massimiliano Ferrando",
+      "visitedAt": "2026-12-11T08:30:45.014Z",
+      "visitDate": "2026-12-11",
+      "page": "/",
+      "source": "site",
+      "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "createdAt": "2026-12-11T08:30:45.014Z"
     }
   ]
 }
