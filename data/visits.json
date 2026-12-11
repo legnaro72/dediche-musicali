@@ -11285,6 +11285,17 @@
       "source": "site",
       "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
       "createdAt": "2026-12-11T08:30:45.014Z"
+    },
+    {
+      "visitId": "0aa40b0f-b56d-4c20-bdb0-f4739be45b1f",
+      "userKey": "paola-faggioni",
+      "userName": "Paola Faggioni",
+      "visitedAt": "2026-12-11T22:51:45.931Z",
+      "visitDate": "2026-12-11",
+      "page": "/",
+      "source": "site",
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7.9 Mobile/15E148 Safari/604.1",
+      "createdAt": "2026-12-11T22:51:45.931Z"
     }
   ]
 }
