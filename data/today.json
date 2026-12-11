@@ -1,14 +1,14 @@
 {
-  "id": "2026-12-10-stai-con-me-raf",
-  "date": "2026-12-10",
-  "day_name": "giovedì",
+  "id": "2026-12-12-tanti-auguri-raffaella-carr",
+  "date": "2026-12-12",
+  "day_name": "sabato",
   "status": "published",
-  "song_title": "Stai con me",
-  "artist": "Raf",
+  "song_title": "Tanti auguri",
+  "artist": "Raffaella Carrà",
   "dedication_title": "La dedica del giorno",
-  "dedication_text": "❤️",
+  "dedication_text": "Oggi videodedica per la mia pilli! Ti amo tantissimi auguri♥️",
   "audio": {
-    "url": "https://open.spotify.com/track/1dZUKsEDDFUWTR2VA0JvTg",
+    "url": "https://open.spotify.com/track/3l3WKhjiw0LVnYhGgfddW7",
     "type": "spotify",
     "source_type": "spotify",
     "original_filename": "",
@@ -18,23 +18,30 @@
     "url": "https://docs.google.com/forms/d/17VuesL0BOupyw5M5MNCLs1gq_uqZioVKVkGC8oFfn38/viewform"
   },
   "image": {
-    "path": "/images/dedications/2026-12-10-stai-con-me-raf.webp",
-    "alt": "Dedica musicale Stai con me di Raf",
+    "path": "/images/dedications/2026-12-12-tanti-auguri-raffaella-carr.webp",
+    "alt": "Dedica musicale Tanti auguri di Raffaella Carrà",
     "mode": "raw",
-    "source": "public/images/upload/2026-12-10-stai-con-me-raf.webp"
+    "source": "public/images/upload/2026-12-12-tanti-auguri-raffaella-carr.webp"
   },
-  "short_phrase": "❤️",
+  "short_phrase": "Auguriiii!!!♥️",
   "tags": [
     "musica",
     "emozioni",
     "dedica"
   ],
   "seo": {
-    "title": "Stai con me - Raf | DDGPilliSite",
-    "description": "Dedica musicale del giorno con \"Stai con me\" di Raf."
+    "title": "Tanti auguri - Raffaella Carrà | DDGPilliSite",
+    "description": "Dedica musicale del giorno con \"Tanti auguri\" di Raffaella Carrà."
   },
-  "created_at": "2026-12-10T18:19:25.320859+01:00",
-  "updated_at": "2026-12-10T18:19:25.873207+01:00",
+  "created_at": "2026-12-12T00:02:36.627967+01:00",
+  "updated_at": "2026-12-12T00:02:37.091531+01:00",
+  "video": {
+    "type": "youtube",
+    "url": "https://youtube.com/shorts/5rJWSlFMV0o?is=sfnQD9FUO78tDx-h",
+    "poster": "/images/og-default.png?v=ddgpillisite-video-poster-20260602",
+    "title": "",
+    "description": ""
+  },
   "voteAverage": null,
   "thoughtsText": "",
   "reactions": {
@@ -46,5 +53,5 @@
   "votes": [],
   "thoughts": [],
   "reactionEntries": [],
-  "date_it": "10 dicembre 2026"
+  "date_it": "12 dicembre 2026"
 }
