@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-17-ogni-volta-che-sei-qui-gazzelle",
+  "date": "2026-12-17",
+  "day_name": "giovedì",
+  "status": "published",
+  "song_title": "Ogni volta che sei qui",
+  "artist": "Gazzelle",
+  "dedication_title": "La dedica del giorno",
+  "dedication_text": "🌞",
+  "audio": {
+    "url": "https://open.spotify.com/track/3QbXXz5oHwE8MYPhAQ2uy9",
+    "type": "spotify",
+    "source_type": "spotify",
+    "original_filename": "",
+    "mime_type": ""
+  },
+  "vote": {
+    "url": "https://docs.google.com/forms/d/17VuesL0BOupyw5M5MNCLs1gq_uqZioVKVkGC8oFfn38/viewform"
+  },
+  "image": {
+    "path": "/images/dedications/2026-12-17-ogni-volta-che-sei-qui-gazzelle.webp",
+    "alt": "Dedica musicale Ogni volta che sei qui di Gazzelle",
+    "mode": "raw",
+    "source": "public/images/upload/2026-12-17-ogni-volta-che-sei-qui-gazzelle.webp"
+  },
+  "short_phrase": "♥️",
+  "tags": [
+    "musica",
+    "emozioni",
+    "dedica"
+  ],
+  "seo": {
+    "title": "Ogni volta che sei qui - Gazzelle | DDGPilliSite",
+    "description": "Dedica musicale del giorno con \"Ogni volta che sei qui\" di Gazzelle."
+  },
+  "created_at": "2026-12-17T08:38:45.591988+01:00",
+  "updated_at": "2026-12-17T08:38:46.116210+01:00",
+  "voteAverage": null,
+  "thoughtsText": "",
+  "reactions": {
+    "down": 0,
+    "like": 0,
+    "heart": 0,
+    "sun": 0
+  },
+  "votes": [],
+  "thoughts": [],
+  "reactionEntries": [],
+  "date_it": "17 dicembre 2026"
+}
